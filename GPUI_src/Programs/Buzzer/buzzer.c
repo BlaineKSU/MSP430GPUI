@@ -52,31 +52,31 @@ void buzzer_input(void)
 {
     if(P3IFG & BIT1 && debounce)
     {
-        buzz_freq += 5;
-        note_idx--;
+        buzz_freq += 5; // Increasing length of timer decreases frequency
+        note_idx--; // Increase position in string array
         if (note_idx == 4) buzz_freq += 5; // adjust for drift
         if (buzz_freq > 123)
         {
-            buzz_freq = 63;
+            buzz_freq = 63; // cycle to the bottom
             note_idx = 11;
         }
         debounce = false;
     }
     else if(P3IFG & BIT0 && debounce)
     {
-        buzz_freq -= 5;
-        note_idx++;
+        buzz_freq -= 5; // Decreasing length of timer increases frequency
+        note_idx++; // Increase position in string array
         if (note_idx == 5) buzz_freq -= 5; // adjust for drift
         if (buzz_freq < 63)
         {
-            buzz_freq = 123;
+            buzz_freq = 123; // cycle to the top
             note_idx = 0;
         }
         debounce = false;
     }
-    TB0CCR0 = buzz_freq;
+    TB0CCR0 = buzz_freq; // set the PWM CCR to the variable
     buzz_vol = buzz_freq >> 1; // divide by 2
-    TB0CCR6 = buzz_vol;
+    TB0CCR6 = buzz_vol; // set PWM duty cycle(volume)
     return;
 }
 

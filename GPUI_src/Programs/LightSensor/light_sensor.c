@@ -69,6 +69,7 @@ int i2c_write_word(unsigned char i2c_address, unsigned char i2c_reg, unsigned in
 
 void ls_init(Graphics_Context* context)
 {
+    // Enable I2C communication
     UCB1CTLW0 |= UCSWRST;
 
     P4SEL1 |= (BIT1|BIT0);
@@ -78,7 +79,7 @@ void ls_init(Graphics_Context* context)
     UCB1BRW = 64;
     UCB1CTLW0 &= ~UCSWRST;
 
-    i2c_write_word(0x44, 0x01, 0x7604);
+    i2c_write_word(0x44, 0x01, 0x7604); // Configure the settings on the light sensor
 }
 
 
@@ -95,11 +96,13 @@ void ls_run(Graphics_Context* context)
 
     prev_level = light_level;
 
-    i2c_read_word(0x44, 0x00, &light_level);
+    i2c_read_word(0x44, 0x00, &light_level); // Read in the current light level
 
+    // Convert the current and previous light levels to values 0-64
     int32_t rad = map(light_level, 0, 4095, 0, 64);
     int32_t clear_rad = map(prev_level, 0, 4095, 0, 64);
 
+    // If the amount of light has decreased
     if(clear_rad - rad > 1)
     {
         Graphics_setForegroundColor(context, GRAPHICS_COLOR_BLACK);
@@ -108,7 +111,7 @@ void ls_run(Graphics_Context* context)
         //Graphics_fillCircle(context, 64, 64, clear_rad);
     }
 
-    Graphics_fillCircle(context, 64, 64, rad);
+    Graphics_fillCircle(context, 64, 64, rad); // Draw the light level based circle
 }
 
 void ls_input(void)
@@ -118,6 +121,7 @@ void ls_input(void)
 
 uint8_t ls_term(void)
 {
+    // Stop I2C communication
     UCB1CTLW0 |= UCTXSTP;
     UCB1CTLW0 |= UCSWRST;
 

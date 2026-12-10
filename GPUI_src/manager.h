@@ -5,12 +5,7 @@
  *      Author: Blaine Smoot
  */
 
-#include <GPUI_src/Programs/Accel/accel.h>
-#include <GPUI_src/Programs/Microphone/microphone.h>
-#include <GPUI_src/Programs/RGBLight/rgb_light.h>
-#include <GPUI_src/Programs/Buzzer/buzzer.h>
-#include <GPUI_src/Programs/LightSensor/light_sensor.h>
-
+#include "program_include.h"            // All of the include statements for the programs
 #include "GrLib/grlib/grlib.h"          // TI’s Graphics Library (grlib)
 #include "LcdDriver/lcd_driver.h"       // Driver codes for LCD
 #include <msp430.h>

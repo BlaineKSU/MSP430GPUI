@@ -256,6 +256,9 @@ void manager_menu()
         Graphics_drawLine(&g_sContext, 105, 70, 111, 64);
         Graphics_drawLine(&g_sContext, 16, 64, 22, 58);
         Graphics_drawLine(&g_sContext, 16, 64, 22, 70);
+
+        manager_state = MENU;
+        break;
     default:
         manager_state = MENU;
         break;
