@@ -39,7 +39,7 @@ void mic_init(Graphics_Context* context)
     DMA0SZ = BUFF_COUNT; // Set num of items to transfer
 
     // Pulse DMA level trigger then switch back to edge trigger to clear out any initial ADC value
-    DMA0CTL |= DMALEVEL;
+    DMA0CTL |= DMALEVEL; // AI assisted debugging (Google Gemini Dec. 6th 2026)
     DMA0CTL |= DMAEN;
     DMA0CTL &= ~DMALEVEL;
 
